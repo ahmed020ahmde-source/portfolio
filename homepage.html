@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" x-data="{ expanded: false, darkMode: localStorage.getItem('color-theme') === 'dark' }" 
+      :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>إدارة أمن محافظة إب - الموقع الرسمي</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        official: {
+                            gold: '#C5A059',
+                            blue: '#002B49',
+                            dark: '#1e1f20'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        /* الخط التلقائي للنظام */
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0; 
+            background-color: #f0f4f9; 
+            overflow-x: hidden; 
+        }
+        .dark body { background-color: #0b0e14; }
+
+        .official-header { 
+            font-family: inherit; /* نفس خط النظام */
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+        .official-gold { color: #C5A059; }
+        .official-blue { color: #002B49; }
+        .official-dark { background-color: #1e1f20; }
+    </style>
+</head>
+<body class="antialiased transition-colors duration-300">
+
+    <nav :class="expanded ? 'w-64' : 'w-20'"
+    class="fixed right-0 top-0 h-screen flex flex-col bg-[#f0f4f9] dark:bg-[#1e1f20] border-l border-gray-200 dark:border-gray-700 z-[100] transition-all duration-300 overflow-hidden shadow-none text-right">
+
+    
+    <div class="h-20 flex items-center shrink-0 px-4">
+        <button @click="expanded = !expanded" class="p-3 rounded-full hover:bg-gray-200 dark:hover:bg-[#333537] transition-colors ml-2">
+            <svg class="h-6 w-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        
+        <div x-show="expanded" x-cloak x-transition class="flex items-center gap-2 overflow-hidden">
+            <img src="/images/شغار الداخلية.webp" class="h-10 w-10 object-contain" alt="شعار الأمن">
+            <span class="font-bold text-gray-800 dark:text-white whitespace-nowrap text-sm official-header">أمن محافظة إب</span>
+        </div>
+    </div>
+
+    
+    <div class="flex-1 mt-4 flex flex-col items-center gap-2 px-3 w-full">
+          <a href="http://127.0.0.1:8000/reports/create" 
+              class="flex items-center h-12 rounded-2xl transition-all duration-300 bg-[#1a1a1a] hover:bg-black shadow-md mb-6"
+              :class="expanded ? 'w-full px-4' : 'w-14 justify-center'">
+            <span class="text-2xl shrink-0">➕</span>
+            <span x-show="expanded" x-cloak class="mr-3 font-bold text-amber-500 whitespace-nowrap">بلاغ جديد</span>
+        </a>
+
+          <a href="/" 
+              class="w-full flex items-center h-12 rounded-2xl transition-all hover:bg-gray-200 dark:hover:bg-[#333537] bg-gray-200 dark:bg-[#333537]"
+              :class="expanded ? 'px-4' : 'justify-center'">
+            <span class="text-xl shrink-0">🏠</span>
+            <span x-show="expanded" x-cloak class="mr-3 font-medium text-gray-700 dark:text-gray-200 whitespace-nowrap">الرئيسية</span>
+        </a>
+    </div>
+
+    
+    <div class="mt-auto w-full py-4 flex flex-col items-center gap-1 border-t border-gray-200 dark:border-gray-700">
+
+        
+        <button @click="darkMode = !darkMode; localStorage.setItem('color-theme', darkMode ? 'dark' : 'light')" 
+            class="w-full flex items-center h-12 rounded-2xl hover:bg-gray-200 dark:hover:bg-[#333537] transition-all"
+            :class="expanded ? 'px-4' : 'justify-center'">
+            <span class="text-xl shrink-0" x-text="darkMode ? '☀️' : '🌙'"></span>
+            <span x-show="expanded" x-cloak class="mr-3 font-medium text-gray-700 dark:text-gray-200 text-sm">المظهر</span>
+        </button>
+
+        
+          <a href="http://127.0.0.1:8000/profile" 
+              class="w-full flex items-center h-12 rounded-2xl hover:bg-gray-200 dark:hover:bg-[#333537] transition-all"
+              :class="expanded ? 'px-4' : 'justify-center'">
+            <span class="text-xl shrink-0">⚙️</span>
+            <span x-show="expanded" x-cloak class="mr-3 font-medium text-gray-700 dark:text-gray-200 text-sm">الإعدادات</span>
+        </a>
+
+        
+            </div>
+</nav>
+
+    <div :class="expanded ? 'mr-64' : 'mr-20'" class="transition-all duration-300 min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="bg-[#1a1a1a] text-white text-[12px] py-2 px-8 flex justify-between items-center z-[90] shadow-lg border-b border-official-gold/30">
+            <div class="flex items-center gap-4">
+                <span class="font-bold tracking-wide">الجمهورية اليمنية</span>
+                <span class="w-px h-3 bg-gray-600"></span>
+                <span class="text-official-gold">وزارة الداخلية</span>
+            </div>
+            <div id="current-date" class="font-medium opacity-90"></div>
+        </header>
+
+        <main class="p-4 md:p-8 flex-1">
+
+            <!-- Hero Section -->
+            <section class="bg-white dark:bg-official-dark rounded-[3rem] shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden relative transition-all duration-500">
+                <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none transition-opacity">
+                    <svg width="100%" height="100%">
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#grid)" />
+                    </svg>
+                </div>
+
+                <div class="relative py-16 px-10 flex flex-col md:flex-row items-center gap-12">
+
+                    <div class="flex-1 text-right">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="p-3 bg-official-gold/10 rounded-2xl">
+                                <img src="/images/شعار_الوزارة.webp" class="h-14 w-14 object-contain" alt="Logo">
+                            </div>
+                            <div>
+                                <h2 class="official-header text-3xl font-bold text-official-blue dark:text-official-gold">إدارة أمن محافظة إب</h2>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">منصة البلاغات الإلكترونية الموحدة</p>
+                            </div>
+                        </div>
+
+                        <h1 class="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-[1.2]">
+                            نحو مجتمع <span class="text-official-gold">آمن</span> <br>
+                            وتكنولوجيا <span class="text-indigo-600 dark:text-indigo-400 font-official">ذكية</span>
+                        </h1>
+
+                        <p class="text-slate-600 dark:text-gray-300 text-xl mb-12 max-w-2xl leading-relaxed">
+                            تتيح لكم هذه المنصة تقديم البلاغات الأمنية بكل سرية، ومتابعة الإجراءات القانونية المتخذة عبر نظام استجابة سريع يعمل على مدار الساعة.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="http://127.0.0.1:8000/reports/create" class="inline-flex items-center gap-3 bg-[#1a1a1a] hover:bg-black text-official-gold font-bold py-5 px-12 rounded-2xl shadow-2xl transition-all active:scale-95 group">
+                                <span class="text-2xl group-hover:rotate-12 transition-transform">➕</span>
+                                <span>تقديم بلاغ جديد</span>
+                            </a>
+                            <a href="http://127.0.0.1:8000" class="inline-flex items-center gap-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-bold py-5 px-12 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                                <span>📊</span> الإحصائيات العامة
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- شعار الوزارة -->
+                    <div class="hidden lg:flex flex-1 justify-center relative">
+                        <img src="/images/شعار_الوزارة.webp" class="h-[220px] w-[220px] object-contain animate-pulse z-10" alt="شعار الوزارة">
+                        <div class="absolute inset-0 bg-official-gold/20 blur-[120px] rounded-full"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <!-- متابعة البلاغات -->
+                <div class="bg-white dark:bg-official-dark p-8 rounded-[2.5rem] border border-gray-200 dark:border-gray-800 text-right group hover:border-official-gold transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-blue-50 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">🔍</div>
+                    <h3 class="font-bold text-2xl dark:text-white mb-3 official-header">متابعة البلاغات</h3>
+                    <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-6">يمكنك الاستعلام عن حالة بلاغك ومعرفة الجهة التي تباشر التحقيق في الوقت الحالي.</p>
+                    <a href="http://127.0.0.1:8000/reports" class="text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-2 hover:underline">عرض السجل <span>←</span></a>
+                </div>
+
+                <!-- أرقام الطوارئ -->
+                <div class="bg-white dark:bg-official-dark p-8 rounded-[2.5rem] border border-gray-200 dark:border-gray-800 text-right group hover:border-official-gold transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-red-50 dark:bg-red-900/20 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">📞</div>
+                    <h3 class="font-bold text-2xl dark:text-white mb-3 official-header">أرقام الطوارئ</h3>
+                    <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-6">قائمة شاملة بأرقام عمليات المحافظة والمديريات للتواصل المباشر عند الضرورة القصوى.</p>
+                    <button class="text-official-gold font-bold flex items-center gap-2">عرض الأرقام <span>←</span></button>
+                </div>
+
+                <!-- الوعي القانوني -->
+                <div class="bg-white dark:bg-official-dark p-8 rounded-[2.5rem] border border-gray-200 dark:border-gray-800 text-right group hover:border-official-gold transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-16 h-16 bg-amber-50 dark:bg-amber-900/20 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">⚖️</div>
+                    <h3 class="font-bold text-2xl dark:text-white mb-3 official-header">الوعي القانوني</h3>
+                    <p class="text-gray-500 dark:text-gray-400 leading-relaxed mb-6">تعرف على حقوقك كمبلغ والضمانات الأمنية والقانونية التي يوفرها لك القانون اليمني.</p>
+                    <button class="text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-2">دليل المستخدم <span>←</span></button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-10 px-8 bg-white dark:bg-official-dark border-t border-gray-200 dark:border-gray-800 transition-colors">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="/images/شعار_الوزارة.webp" class="h-8 w-8 grayscale opacity-50" alt="Footer Logo">
+                    <p class="text-gray-400 text-xs font-bold tracking-widest uppercase">
+                        جميع الحقوق محفوظة © إدارة أمن محافظة إب 2026
+                    </p>
+                </div>
+                <div class="flex gap-6 text-xs font-bold text-gray-500 uppercase tracking-tighter">
+                    <a href="#" class="hover:text-official-gold">الخصوصية</a>
+                    <a href="#" class="hover:text-official-gold">الشروط والأحكام</a>
+                    <a href="#" class="hover:text-official-gold">مركز المساعدة</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const updateDate = () => {
+            const d = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = d.toLocaleDateString('ar-YE', options);
+        }
+        updateDate();
+    </script>
+</body>
+</html>
